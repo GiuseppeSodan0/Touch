@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Touch</title><link rel="stylesheet" href="style.css">
+<body class="app">
+<aside class="stage" id="avvio">
+  <header><h1>Touch</h1><p class="camera" id="camera"><i></i><span id="state"></span></p></header>
+  <div class="mirror"><video id="video" muted playsinline hidden></video><svg id="mirror" role="img" aria-label="La mano come la vede Touch"></svg></div>
+  <div class="say" id="say"><strong id="sayTitle"></strong><p id="sayText"></p></div>
+  <div class="say" id="guide" aria-live="polite" hidden><strong id="guideText"></strong><progress id="guideBar" max="1" value="0" aria-label="Avanzamento"></progress><div class="actions" id="guideActions"></div></div>
+  <p id="error" class="alert" role="alert" hidden></p>
+  <div class="actions" id="stageActions"><button id="power" class="main"></button><label class="check"><input type="checkbox" class="switch" id="preview"> Immagine della webcam</label></div>
+</aside>
+<main>
+  <nav class="tabs" aria-label="Sezioni"><a href="#calibrazione">Calibrazione</a><a href="#gesti">Gesti</a><a href="#impostazioni">Impostazioni</a><a href="#apprendimento">Apprendimento</a></nav>
+
+  <section id="calibrazione">
+    <h2>Touch si regola su di te</h2>
+    <p class="lead">Imita la mano mostrata qui accanto per meno di un minuto. Touch misura come ti muovi e adatta click, spostamenti e area del cursore.</p>
+    <ul class="hints"><li>Siediti come al solito, con la luce davanti a te.</li><li>Tieni visibile solo la mano che userai per puntare.</li><li>Durante la prova i gesti non eseguono comandi.</li></ul>
+    <button id="calibrate" class="main">Avvia la calibrazione</button>
+    <div id="calResult" role="status"></div>
+  </section>
+
+  <section id="gesti">
+    <h2>Gesti</h2>
+    <p class="lead">Passa su un gesto per vederlo. I primi tre sono fissi, agli altri puoi dare il comando che preferisci.</p>
+    <ul id="bindings" class="gestures"></ul>
+    <p id="bindingNote" class="bad" role="alert"></p>
+    <h3>Insegna un gesto</h3>
+    <p class="sentence">Quando mostro <select id="tPose" aria-label="Forma della mano"></select> <input id="tName" type="text" maxlength="30" placeholder="Dalle un nome" aria-label="Nome della nuova forma"> <select id="tMotion" aria-label="Movimento"></select> esegui <select id="tCommand" aria-label="Comando"></select></p>
+    <div class="actions"><button id="teach" class="main">Registra 6 ripetizioni</button><button id="bindOnly">Associa senza registrare</button><button id="resetBindings" class="quiet">Ripristina i comandi iniziali</button></div>
+  </section>
+
+  <section id="impostazioni">
+    <h2>Impostazioni</h2>
+    <label class="setting"><span>Sensibilità del cursore<small>Più è alta, meno devi spostare la mano.</small></span><input id="sensitivity" type="range" min="0.6" max="1.8" step="0.1"></label>
+    <div class="setting" role="radiogroup" aria-labelledby="handLabel"><span id="handLabel">Mano dominante<small>Touch segue solo questa. “Qualsiasi” le accetta entrambe, una alla volta.</small></span><span class="tabs" id="hand"><label><input type="radio" name="hand" value="Left">Sinistra</label><label><input type="radio" name="hand" value="auto">Qualsiasi</label><label><input type="radio" name="hand" value="Right">Destra</label></span></div>
+    <label class="setting"><span>Usa due mani insieme<small>La dominante punta e clicca, l’altra scorre e dà i comandi. Con “Qualsiasi” la dominante è la destra.</small></span><input type="checkbox" class="switch" id="twoHands"></label>
+    <label class="setting"><span>Webcam a 60 fotogrammi al secondo<small>Segue meglio i movimenti rapidi, con circa il doppio del calcolo. <span id="fpsNote"></span></small></span><input type="checkbox" class="switch" id="fps60"></label>
+    <label class="setting"><span>Chiedi se il comando era giusto<small>Dopo ogni comando compare una domanda. Le tue risposte migliorano il riconoscimento.</small></span><input type="checkbox" class="switch" id="feedback"></label>
+  </section>
+
+  <section id="apprendimento">
+    <h2>Apprendimento</h2>
+    <label class="setting"><span>Impara da come uso i gesti<small>Usa risposte, correzioni e gesti ripetuti. Salva solo numeri, su questo computer.</small></span><input type="checkbox" class="switch" id="autoLearn"></label>
+    <h3>Quanti gesti riconosce</h3>
+    <div id="comparison"></div>
+    <h3>Come si è adattato a te</h3>
+    <div id="tracks"></div>
+    <h3>Che cosa ha contato</h3>
+    <dl id="metrics"></dl>
+    <h3>Calibrazioni e gesti insegnati</h3>
+    <div id="sessions"></div>
+    <div class="actions"><button id="restore">Torna alla configurazione precedente</button><button id="forget" class="danger">Cancella tutti i dati appresi</button></div>
+    <p id="learnNote" role="status"></p>
+  </section>
+</main>
+<script src="content.js"></script><script type="module" src="app.js"></script>
+</body></html>

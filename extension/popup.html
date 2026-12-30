@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><title>Touch</title><link rel="stylesheet" href="style.css">
+<body class="popup">
+  <div class="stage">
+    <header><h1>Touch</h1><p class="camera" id="camera"><i></i><span id="state"></span></p></header>
+    <div class="mirror"><svg id="mirror" role="img" aria-label="La mano come la vede Touch"></svg></div>
+    <strong id="gesture"></strong>
+    <button id="power" class="main"></button>
+  </div>
+  <div class="body">
+    <p id="error" class="bad" role="alert" hidden></p>
+    <p id="blocked" hidden>Su questa pagina Chrome non permette il cursore. I gesti per cambiare scheda funzionano comunque.</p>
+    <label>Sensibilità del cursore <input id="sensitivity" type="range" min="0.6" max="1.8" step="0.1"></label>
+    <details><summary>Guida ai gesti</summary><ul id="guide" class="gestures"></ul></details>
+    <footer><button id="settings">Impostazioni e calibrazione</button><p class="soft">Per fermare tutto subito: <kbd id="shortcut"></kbd></p></footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body></html>

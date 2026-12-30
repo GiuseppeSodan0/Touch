@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Touch – controllo gestuale",
+  "version": "1.0.0",
+  "description": "Naviga con i gesti della mano. Riconoscimento e apprendimento avvengono solo sul tuo computer.",
+  "minimum_chrome_version": "119",
+  "permissions": ["offscreen", "storage", "scripting", "search"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "Touch" },
+  "options_page": "app.html",
+  "commands": {
+    "power": { "suggested_key": { "default": "Alt+Shift+G" }, "description": "Attiva o disattiva subito il controllo gestuale" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; media-src 'self' blob:; object-src 'none'"
+  }
+}
